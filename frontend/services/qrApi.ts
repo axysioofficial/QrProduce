@@ -6,7 +6,7 @@ import type {
 } from "@/types/qr";
 
 const getApiBaseUrl = (): string => {
-  const configured = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+  const configured = process.env.NEXT_PUBLIC_API_URL ?? "https://qrproduce.onrender.com/api";
   return configured.replace(/\/+$/, "");
 };
 
@@ -58,21 +58,21 @@ export const validateUrlClient = (rawInput: string): { valid: boolean; normalize
 
     return !protocolOk
       ? {
-          valid: false,
-          normalized: "",
-          error: "Only http:// and https:// URLs are supported.",
-        }
+        valid: false,
+        normalized: "",
+        error: "Only http:// and https:// URLs are supported.",
+      }
       : !hostOk
         ? {
-            valid: false,
-            normalized: "",
-            error: "Please enter a URL with a valid domain name.",
-          }
+          valid: false,
+          normalized: "",
+          error: "Please enter a URL with a valid domain name.",
+        }
         : {
-            valid: true,
-            normalized: parsed.toString(),
-            error: "",
-          };
+          valid: true,
+          normalized: parsed.toString(),
+          error: "",
+        };
   } catch {
     return {
       valid: false,
@@ -156,9 +156,9 @@ export const getContrastRatio = (hexA: string, hexB: string): number => {
     const expanded =
       clean.length === 3
         ? clean
-            .split("")
-            .map((ch) => `${ch}${ch}`)
-            .join("")
+          .split("")
+          .map((ch) => `${ch}${ch}`)
+          .join("")
         : clean;
 
     if (!/^[0-9a-fA-F]{6}$/.test(expanded)) {
