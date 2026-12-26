@@ -10,6 +10,7 @@ import { HeroSection } from "./HeroSection";
 import { HowItWorksSection } from "./HowItWorksSection";
 import { Navbar } from "./Navbar";
 import { QrGeneratorSection } from "./QrGeneratorSection";
+import { ScrollToPending } from "./ScrollToPending";
 import { Toast } from "./Toast";
 
 export const HomeClient: React.FC = () => {
@@ -18,6 +19,7 @@ export const HomeClient: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-text">
+      <ScrollToPending />
       <Navbar />
       <main className="flex-1">
         <HeroSection

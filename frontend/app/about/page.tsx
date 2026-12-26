@@ -2,6 +2,7 @@ import Link from "next/link";
 import React from "react";
 import { InfoSections, type InfoSection } from "@/components/InfoSections";
 import { PageShell } from "@/components/PageShell";
+import { SectionLink } from "@/components/SectionLink";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 import { PAGE_DATES } from "@/lib/site";
@@ -74,12 +75,12 @@ export default function AboutPage() {
     >
       <InfoSections sections={SECTIONS} />
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
+        <SectionLink
           href="/#generator"
           className="inline-flex rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary"
         >
           Create a QR code
-        </Link>
+        </SectionLink>
         <Link
           href="/contact"
           className="inline-flex rounded-xl border border-brand-border bg-brand-card px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-primary"

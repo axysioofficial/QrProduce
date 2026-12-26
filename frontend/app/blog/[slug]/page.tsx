@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
 import { PageShell } from "@/components/PageShell";
+import { SectionLink } from "@/components/SectionLink";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blogPosts";
 import { pageMetadata } from "@/lib/metadata";
 import { blogPostingSchema, breadcrumbSchema, graph } from "@/lib/schema";
@@ -103,12 +103,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             Create a free QR code in seconds. No sign-up, nothing stored.
           </p>
         </div>
-        <Link
+        <SectionLink
           href="/#generator"
           className="inline-flex shrink-0 rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary"
         >
           Open the generator
-        </Link>
+        </SectionLink>
       </aside>
     </PageShell>
   );

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import React from "react";
 import { BrandLogo } from "./BrandLogo";
+import { SectionLink } from "./SectionLink";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 
 const FOOTER_PRODUCT_LINKS = [
@@ -31,9 +31,9 @@ export const Footer: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
-            <Link href="/#home" className="inline-flex">
+            <SectionLink href="/#home" className="inline-flex">
               <BrandLogo />
-            </Link>
+            </SectionLink>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-muted">
               Free online QR code generator built for speed, privacy, and customization. Convert
               any website URL into high-resolution PNG, SVG, or JPEG QR codes instantly.
@@ -48,12 +48,12 @@ export const Footer: React.FC = () => {
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_PRODUCT_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <SectionLink
                       href={link.href}
                       className="text-sm text-brand-muted transition hover:text-brand-secondary"
                     >
                       {link.label}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
               </ul>
@@ -66,12 +66,12 @@ export const Footer: React.FC = () => {
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_COMPANY_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <SectionLink
                       href={link.href}
                       className="text-sm text-brand-muted transition hover:text-brand-secondary"
                     >
                       {link.label}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
               </ul>
@@ -84,12 +84,12 @@ export const Footer: React.FC = () => {
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_LEGAL_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <SectionLink
                       href={link.href}
                       className="text-sm text-brand-muted transition hover:text-brand-secondary"
                     >
                       {link.label}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
                 <li>
