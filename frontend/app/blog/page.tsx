@@ -54,18 +54,24 @@ export default function BlogPage() {
         {BLOG_POSTS.map((post) => (
           <article
             key={post.slug}
-            className="flex flex-col rounded-2xl border border-brand-border bg-brand-card p-6 transition hover:border-brand-primary/60"
+            className="group relative flex flex-col rounded-2xl border border-brand-border bg-brand-card p-6 transition hover:border-brand-primary/60"
           >
             <span className="text-xs font-semibold uppercase tracking-widest text-brand-secondary">
               {post.category}
             </span>
             <h2 className="mt-2 text-lg font-semibold leading-snug text-brand-text">
-              <Link href={`/blog/${post.slug}`} className="hover:underline">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand-primary focus-visible:after:rounded-2xl"
+              >
                 {post.title}
               </Link>
             </h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{post.excerpt}</p>
-            <div className="mt-4 flex items-center justify-between text-xs text-brand-muted">
+            <span className="mt-4 inline-flex items-center text-sm font-semibold text-brand-text group-hover:underline">
+              Read article →
+            </span>
+            <div className="mt-3 flex items-center justify-between text-xs text-brand-muted">
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
               <span>{post.readTime}</span>
             </div>
