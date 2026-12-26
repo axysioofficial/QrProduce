@@ -52,7 +52,7 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
           </p>
         </div>
         {hasQr ? (
-          <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+          <span className="rounded-full border border-brand-text/30 bg-brand-text/5 px-2.5 py-1 text-xs font-medium text-brand-text">
             Ready
           </span>
         ) : (
@@ -64,7 +64,7 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
 
       <div
         className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-brand-border p-6 transition-colors"
-        style={{ backgroundColor: hasQr ? customization.backgroundColor : "#0F172A" }}
+        style={{ backgroundColor: hasQr ? customization.backgroundColor : "rgb(var(--brand-card))" }}
       >
         {hasQr && qrResult ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -119,7 +119,7 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
             >
               {copiedUrl ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-brand-text" />
                   <span>Copied</span>
                 </>
               ) : (
@@ -197,7 +197,7 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
           type="button"
           onClick={() => void onDownload()}
           disabled={!hasQr || isLoading}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-brand-onprimary shadow-glow transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
           <Download className="h-4 w-4" />
           <span>Download QR Code ({customization.format.toUpperCase()})</span>

@@ -47,10 +47,10 @@ interface QrGeneratorSectionProps {
 }
 
 const COLOR_PRESETS = [
-  { name: "Midnight", fg: "#0F172A", bg: "#FFFFFF" },
-  { name: "Violet", fg: "#6D28D9", bg: "#F5F3FF" },
+  { name: "Graphite", fg: "#262626", bg: "#FFFFFF" },
+  { name: "Inverted", fg: "#FFFFFF", bg: "#000000" },
   { name: "Classic", fg: "#000000", bg: "#FFFFFF" },
-  { name: "Indigo Dark", fg: "#A78BFA", bg: "#0F172A" },
+  { name: "Soft Grey", fg: "#E5E5E5", bg: "#171717" },
 ];
 
 const SIZES: QrSize[] = [256, 512, 1024];
@@ -202,7 +202,7 @@ export const QrGeneratorSection: React.FC<QrGeneratorSectionProps> = ({
               </div>
 
               {error ? (
-                <p role="alert" className="mt-2 text-xs font-medium text-rose-400">
+                <p role="alert" className="mt-2 text-xs font-medium text-brand-text">
                   {error}
                 </p>
               ) : (
@@ -249,7 +249,7 @@ export const QrGeneratorSection: React.FC<QrGeneratorSectionProps> = ({
                     <input
                       id="fg-color-picker"
                       type="color"
-                      value={safePickerValue(customization.foregroundColor, "#0F172A")}
+                      value={safePickerValue(customization.foregroundColor, "#000000")}
                       onChange={(e) => onUpdateCustomization("foregroundColor", e.target.value.toUpperCase())}
                       aria-label="Pick QR foreground color"
                       className="h-8 w-10 cursor-pointer rounded-md border-0 bg-transparent p-0"
@@ -302,9 +302,9 @@ export const QrGeneratorSection: React.FC<QrGeneratorSectionProps> = ({
               {lowContrast ? (
                 <div
                   role="note"
-                  className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"
+                  className="mt-3 flex items-start gap-2 rounded-xl border border-brand-text/30 bg-brand-text/5 px-3.5 py-2.5 text-xs text-brand-text"
                 >
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" />
                   <span>
                     Low contrast ({contrastRatio.toFixed(1)}:1). Choose a darker foreground and
                     lighter background so cameras can scan reliably.
@@ -420,7 +420,7 @@ export const QrGeneratorSection: React.FC<QrGeneratorSectionProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 text-sm font-semibold text-white transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isLoading ? (
                   <>

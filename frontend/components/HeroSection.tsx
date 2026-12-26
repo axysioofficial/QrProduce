@@ -37,7 +37,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           margin: 2,
           errorCorrectionLevel: "H",
           color: {
-            dark: "#0F172A",
+            dark: "#000000",
             light: "#FFFFFF",
           },
         });
@@ -93,11 +93,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-brand-primary/15 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-brand-primary/[0.06] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-brand-secondary/10 blur-3xl"
+        className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-brand-secondary/[0.04] blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
@@ -162,7 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="submit"
                   disabled={heroSubmitting}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-5 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
                 >
                   <span>{heroSubmitting ? "Generating..." : "Generate QR Code"}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -172,7 +172,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </form>
 
           {heroError ? (
-            <p role="alert" className="mt-2.5 text-sm font-medium text-rose-400">
+            <p role="alert" className="mt-2.5 text-sm font-medium text-brand-text">
               {heroError}
             </p>
           ) : null}

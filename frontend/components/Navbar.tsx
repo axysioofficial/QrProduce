@@ -4,12 +4,15 @@ import { Menu, QrCode, X } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { BrandLogo } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Features", href: "/#features" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
 
 export const Navbar: React.FC = () => {
@@ -28,7 +31,7 @@ export const Navbar: React.FC = () => {
           <BrandLogo />
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -40,22 +43,26 @@ export const Navbar: React.FC = () => {
           ))}
           <Link
             href="/#generator"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-secondary hover:text-brand-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary hover:text-brand-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
           >
             <QrCode className="h-4 w-4" />
             <span>Generate QR</span>
           </Link>
+          <ThemeToggle />
         </div>
 
+        <div className="flex items-center gap-2 md:hidden">
+        <ThemeToggle />
         <button
           type="button"
           onClick={toggleMenu}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-border bg-brand-card text-brand-text transition hover:border-brand-primary md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-border bg-brand-card text-brand-text transition hover:border-brand-primary"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
+        </div>
       </nav>
 
       {mobileOpen ? (
@@ -74,7 +81,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/#generator"
               onClick={closeMenu}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-secondary hover:text-brand-bg"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-brand-onprimary transition hover:bg-brand-secondary hover:text-brand-bg"
             >
               <QrCode className="h-4 w-4" />
               <span>Generate QR</span>

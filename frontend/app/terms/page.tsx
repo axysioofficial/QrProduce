@@ -2,14 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+import { PAGE_DATES } from "@/lib/site";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Read the terms and conditions for using QrProduce, the free online QR code generator.";
+
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
-  description:
-    "Read the terms and conditions for using QrProduce, the free online QR code generator.",
-  alternates: { canonical: "/terms" },
-};
+  description: DESCRIPTION,
+  path: "/terms",
+});
+
+const structuredData = graph(
+  webPageSchema({
+    name: "Terms & Conditions",
+    description: DESCRIPTION,
+    path: "/terms",
+    type: "WebPage",
+    dateModified: PAGE_DATES.terms,
+  }),
+  breadcrumbSchema([{ name: "Terms & Conditions", path: "/terms" }]),
+);
 
 const SECTIONS = [
   {
@@ -37,6 +54,7 @@ const SECTIONS = [
 export default function TermsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-text">
+      <JsonLd data={structuredData} />
       <Navbar />
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6 lg:px-8">
         <Link href="/" className="text-sm font-medium text-brand-secondary hover:underline">

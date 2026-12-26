@@ -2,22 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens (RGB triplets so Tailwind opacity modifiers work). Light is the default. */
+:root {
+  color-scheme: light;
+  --brand-bg: 255 255 255;
+  --brand-card: 245 245 245;
+  --brand-primary: 0 0 0;
+  --brand-onprimary: 255 255 255;
+  --brand-secondary: 64 64 64;
+  --brand-text: 10 10 10;
+  --brand-muted: 82 82 82;
+  --brand-border: 229 229 229;
+  --brand-footer: 250 250 250;
+}
+
+html.dark {
+  color-scheme: dark;
+  --brand-bg: 0 0 0;
+  --brand-card: 10 10 10;
+  --brand-primary: 255 255 255;
+  --brand-onprimary: 0 0 0;
+  --brand-secondary: 212 212 212;
+  --brand-text: 255 255 255;
+  --brand-muted: 163 163 163;
+  --brand-border: 38 38 38;
+  --brand-footer: 0 0 0;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0F172A;
-    color: #F8FAFC;
+    background-color: rgb(var(--brand-bg));
+    color: rgb(var(--brand-text));
   }
 
   body {
-    background-color: #0F172A;
-    color: #F8FAFC;
+    background-color: rgb(var(--brand-bg));
+    color: rgb(var(--brand-text));
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(139, 92, 246, 0.35);
-    color: #F8FAFC;
+    background-color: rgb(var(--brand-primary));
+    color: rgb(var(--brand-onprimary));
   }
 }
 
@@ -26,7 +53,7 @@
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: #334155;
+  background: rgb(var(--brand-border));
   outline: none;
 }
 
@@ -36,22 +63,24 @@
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #8B5CF6;
-  border: 2px solid #F8FAFC;
+  background: rgb(var(--brand-primary));
+  border: 2px solid rgb(var(--brand-bg));
+  box-shadow: 0 0 0 1px rgb(var(--brand-primary));
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .qr-range-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-  background: #A78BFA;
+  background: rgb(var(--brand-secondary));
 }
 
 .qr-range-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #8B5CF6;
-  border: 2px solid #F8FAFC;
+  background: rgb(var(--brand-primary));
+  border: 2px solid rgb(var(--brand-bg));
+  box-shadow: 0 0 0 1px rgb(var(--brand-primary));
   cursor: pointer;
 }

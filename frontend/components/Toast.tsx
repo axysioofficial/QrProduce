@@ -16,16 +16,16 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
 
   const variantClasses =
     toast.variant === "success"
-      ? "border-emerald-500/40 bg-brand-card text-brand-text"
+      ? "border-brand-text/40 bg-brand-card text-brand-text"
       : toast.variant === "error"
-        ? "border-rose-500/40 bg-brand-card text-brand-text"
+        ? "border-brand-muted/60 bg-brand-card text-brand-text"
         : "border-brand-primary/40 bg-brand-card text-brand-text";
 
   const icon =
     toast.variant === "success" ? (
-      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-text" />
     ) : toast.variant === "error" ? (
-      <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+      <AlertCircle className="h-4 w-4 shrink-0 text-brand-text" />
     ) : (
       <Info className="h-4 w-4 shrink-0 text-brand-secondary" />
     );

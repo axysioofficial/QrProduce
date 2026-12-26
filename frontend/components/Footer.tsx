@@ -1,17 +1,26 @@
 import Link from "next/link";
 import React from "react";
 import { BrandLogo } from "./BrandLogo";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 
 const FOOTER_PRODUCT_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "Features", href: "/#features" },
   { label: "How It Works", href: "/#how-it-works" },
+  { label: "FAQ", href: "/faq" },
+];
+
+const FOOTER_COMPANY_LINKS = [
+  { label: "About Us", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const FOOTER_LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms & Conditions", href: "/terms" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
 ];
 
 export const Footer: React.FC = () => {
@@ -31,7 +40,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-6 md:justify-items-end">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-6 md:justify-items-end">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-text">
                 Product
@@ -52,7 +61,25 @@ export const Footer: React.FC = () => {
 
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-text">
-                Legal &amp; Support
+                Company
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_COMPANY_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-brand-muted transition hover:text-brand-secondary"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-text">
+                Legal
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_LEGAL_LINKS.map((link) => (
@@ -65,6 +92,9 @@ export const Footer: React.FC = () => {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <CookieSettingsButton className="text-sm text-brand-muted transition hover:text-brand-secondary" />
+                </li>
               </ul>
             </div>
           </div>

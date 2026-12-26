@@ -43,7 +43,7 @@ export const ContactCard: React.FC = () => {
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-brand-text" />
                 <span>Copied</span>
               </>
             ) : (
@@ -55,7 +55,7 @@ export const ContactCard: React.FC = () => {
           </button>
           <a
             href={`mailto:${SUPPORT_EMAIL}?subject=QrProduce%20Inquiry`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-secondary hover:text-brand-bg"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 py-2 text-xs font-semibold text-brand-onprimary transition hover:bg-brand-secondary hover:text-brand-bg"
           >
             <Mail className="h-3.5 w-3.5" />
             <span>Open Mail App</span>

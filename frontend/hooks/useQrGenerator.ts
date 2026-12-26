@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import {
   buildDownloadFilename,
   generateQrCodeApi,
@@ -14,7 +15,7 @@ import type {
 
 export const DEFAULT_CUSTOMIZATION: QrCustomization = {
   size: 512,
-  foregroundColor: "#0F172A",
+  foregroundColor: "#000000",
   backgroundColor: "#FFFFFF",
   errorCorrectionLevel: "H",
   margin: 2,
@@ -68,7 +69,16 @@ export const useQrGenerator = ({ onNotify }: UseQrGeneratorOptions) => {
 
         setQrResult(result);
         setActiveUrl(check.normalized);
-        notifySuccess ? onNotify("QR code generated successfully.", "success") : undefined;
+        if (notifySuccess) {
+          // Only explicit Generate clicks are counted (not live preview refreshes). Never send the URL.
+          trackEvent("generate_qr", {
+            qr_size: options.size,
+            qr_style: options.style,
+            qr_error_correction: options.errorCorrectionLevel,
+            qr_format: options.format,
+          });
+          onNotify("QR code generated successfully.", "success");
+        }
         return true;
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
@@ -201,6 +211,11 @@ export const useQrGenerator = ({ onNotify }: UseQrGeneratorOptions) => {
       link.click();
       document.body.removeChild(link);
 
+      trackEvent("download_qr", {
+        file_format: dataToDownload.format,
+        qr_size: dataToDownload.size,
+        qr_style: dataToDownload.style,
+      });
       onNotify(`Downloaded ${filename}`, "success");
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to download QR code.";

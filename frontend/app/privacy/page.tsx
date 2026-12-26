@@ -2,14 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+import { PAGE_DATES } from "@/lib/site";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Learn how QrProduce handles privacy. QR codes are generated without storing your URLs or personal data.";
+
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description:
-    "Learn how QrProduce handles privacy. QR codes are generated dynamically without storing your URLs or personal data.",
-  alternates: { canonical: "/privacy" },
-};
+  description: DESCRIPTION,
+  path: "/privacy",
+});
+
+const structuredData = graph(
+  webPageSchema({
+    name: "Privacy Policy",
+    description: DESCRIPTION,
+    path: "/privacy",
+    type: "WebPage",
+    dateModified: PAGE_DATES.privacy,
+  }),
+  breadcrumbSchema([{ name: "Privacy Policy", path: "/privacy" }]),
+);
 
 const SECTIONS = [
   {
@@ -29,7 +46,11 @@ const SECTIONS = [
     body: "Standard web hosting providers (such as Vercel and Render) may temporarily process technical request metadata such as IP address, browser user agent, and HTTP status codes for security and uptime monitoring.",
   },
   {
-    title: "5. Policy Updates",
+    title: "5. Cookies, Local Storage & Analytics",
+    body: "QrProduce saves your theme choice and your cookie choice in your browser's local storage. If you click \"Accept analytics\" in the cookie banner, we also use Google Tag Manager and Google Analytics 4 to measure page views and QR code generation and download events. The link you enter and the QR image are never sent to analytics. If you decline, no analytics cookies are set. See the Cookie Policy for the full list and how to change your choice.",
+  },
+  {
+    title: "6. Policy Updates",
     body: "We may update this Privacy Policy occasionally to reflect technical or legal changes. Continued use of QrProduce indicates acceptance of the latest published version.",
   },
 ];
@@ -37,6 +58,7 @@ const SECTIONS = [
 export default function PrivacyPage() {
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-text">
+      <JsonLd data={structuredData} />
       <Navbar />
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6 lg:px-8">
         <Link href="/" className="text-sm font-medium text-brand-secondary hover:underline">
@@ -44,7 +66,7 @@ export default function PrivacyPage() {
         </Link>
         <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
         <p className="mt-2 text-sm text-brand-muted">
-          Effective date: {new Date().getFullYear()}
+          Last updated: December 25, 2026
         </p>
 
         <div className="mt-8 space-y-5">
