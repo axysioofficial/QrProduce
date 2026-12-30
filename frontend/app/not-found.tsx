@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
+import { AdBanner468 } from "@/components/AdBanner468";
+import { AdNativeContainer } from "@/components/AdNativeContainer";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { SideAdLayout } from "@/components/SideAdLayout";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -14,7 +17,8 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-text">
       <Navbar />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+      <SideAdLayout>
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-secondary">
           Error 404
         </p>
@@ -28,7 +32,10 @@ export default function NotFound() {
         >
           Go to the QR code generator
         </Link>
-      </main>
+        <AdBanner468 className="mt-10 !px-0" />
+        <AdNativeContainer className="mt-6 !px-0" />
+        </main>
+      </SideAdLayout>
       <Footer />
     </div>
   );

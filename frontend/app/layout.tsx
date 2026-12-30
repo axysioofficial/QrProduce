@@ -107,6 +107,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         ) : null}
         {children}
+        <Script
+          id="ad-script-afders"
+          src="https://afders.org/1/69837921fad8175e461297a32a1b8d24"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="ad-script-bicea-global"
+          src="https://bicea.org/14/cbe0cdddd6d27d8960e49279aca945ec"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
         <AnalyticsTracker />
         <CookieConsent />
       </body>
